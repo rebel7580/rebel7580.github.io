@@ -119,7 +119,7 @@ The plug-in lets you enter just the unique device name — the sub-topic — and
 
 <b>Quick Examples</b>
 
-Assuming standard Tasmota defaults (<i>cmnd/</i> or <i>stat/</i> as prefixes, and <i>/POWER</i> as the postfix):
+Assuming standard Tasmota-style defaults (<i>cmnd/</i> or <i>stat/</i> as prefixes, and <i>/POWER</i> as the postfix):
 <table>
   <thead>
     <tr>
@@ -131,7 +131,7 @@ Assuming standard Tasmota defaults (<i>cmnd/</i> or <i>stat/</i> as prefixes, an
   <tbody>
     <tr>
       <td>&lt;living_room_lamp&gt;</td>
-      <td><code>cmnd/living_room_lamp/POWER</code> <em>(or <code>stat/...</code>)</em></td>
+      <td><code>cmnd/living_room_lamp/POWER</code> <em>(or <code>stat/living_room_lamp/POWER</code>)</em></td>
       <td>Standard single-switch device</td>
     </tr>
     <tr>
@@ -141,11 +141,11 @@ Assuming standard Tasmota defaults (<i>cmnd/</i> or <i>stat/</i> as prefixes, an
     </tr>
     <tr>
       <td>&lt;garage_door/position</td>
-      <td><code>cmnd/garage_door/position</code> <em>(manual postfix)</em></td>
+      <td><code>cmnd/garage_door/position</code> (or <code>stat/garage_door/position</code>) <em>(manual postfix)</em></td>
       <td>Custom command</td>
     </tr>
     <tr>
-      <td><code>tele/sensor_1/SENSOR</code></td>
+      <td>tele/sensor_1/SENSOR</td>
       <td><code>tele/sensor_1/SENSOR</code> <em>(no brackets)</em></td>
       <td><strong>Full topic</strong>—used when bypassing defaults</td>
     </tr>
