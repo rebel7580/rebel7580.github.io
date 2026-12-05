@@ -131,13 +131,13 @@ Assuming standard Tasmota-style defaults (<i>cmnd/</i> or <i>stat/</i> as prefix
   <tbody>
     <tr>
       <td>&lt;living_room_lamp&gt;</td>
-      <td><code>cmnd/living_room_lamp/POWER</code> <em>(or <code>stat/living_room_lamp/POWER</code>)</em></td>
-      <td>Standard single-switch device</td>
+      <td><code>stat/living_room_lamp/POWER</code><br><code>cmnd/living_room_lamp/POWER</code></td>
+      <td>Standard single-switch X-10 internal object</td>
     </tr>
     <tr>
       <td>&lt;power_strip&gt;2</td>
-      <td><code>cmnd/power_strip/POWER2</code></td>
-      <td>Second outlet on a multi-relay strip</td>
+      <td><code>cmnd/power_strip/POWER2</code><br><code>stat/power_strip/POWER2</code></td>
+      <td>Second outlet on a multi-relay strip - external device</td>
     </tr>
     <tr>
       <td>&lt;garage_door/position</td>
