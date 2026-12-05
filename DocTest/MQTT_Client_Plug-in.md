@@ -116,8 +116,7 @@ The plug-in lets you enter just the unique device name — the sub-topic — and
 <b>Trailing &gt; + Digits (Indexed Postfix):</b> Used for multi-relay devices (like smart power strips or multi-gang switches). Adding a number after the closing bracket appends that index to the postfix (e.g., <i>/POWER2</i>).
 </li>
 </ul>
-<br>
-<br>
+
 <b>Quick Examples</b>
 
 Assuming standard Tasmota defaults (<i>cmnd/</i> or <i>stat/</i> as prefixes, and <i>/POWER</i> as the postfix):
@@ -141,9 +140,9 @@ Assuming standard Tasmota defaults (<i>cmnd/</i> or <i>stat/</i> as prefixes, an
       <td>Second outlet on a multi-relay strip</td>
     </tr>
     <tr>
-      <td>&lt;garage_door</td>
-      <td><code>cmnd/garage_door/</code> <em>(requires manual postfix)</em></td>
-      <td>Custom commands (e.g., <code>&lt;garage_door/PulseTime</code>)</td>
+      <td>&lt;garage_door/position</td>
+      <td><code>cmnd/garage_door/position</code> <em>(manual postfix)</em></td>
+      <td>Custom command</td>
     </tr>
     <tr>
       <td><code>tele/sensor_1/SENSOR</code></td>
