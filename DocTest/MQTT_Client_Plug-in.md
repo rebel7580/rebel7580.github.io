@@ -100,12 +100,45 @@ For example, suppose there is an external light switch (like a Tasmotized Sonoff
 ### Standard and Custom Topics
 
 Topics can be assigned to devices either as abbreviated topics (called "Standard" topics in this help) or full topics.
-Standard topics follow the Tasmota structure, so only the unique sub-topic portion need be entered. Default standard topics are indicated by enclosing the sub-topic with "<" and ">".
-If a topic starts with a "<", the appropriate prefix is automatically added.
-If a topic ends with a ">", the appropriate postfix is automatically added.
-A ">" may be followed by optional index digits.
-Prefixes and postfixes are defined in the <b>Settings Tab</b>.
-Most of the examples to follow assume use of the defaults.
+Standard topics follow the Tasmota structure and is designed to cut down on repetitive typing when configuring devices.
+The plug-in lets you enter just the unique device name — the sub-topic — and wraps it in angle brackets (&lt; and &gt;) to auto-complete the rest.
+<br>
+<br>
+<b>How the Angle Brackets Work</b>
+<ul>
+<li>
+<b>Leading &lt; (Prefix):</b> Tells the plug-in to prepend the default Tasmota prefix — typically cmnd/ (to send commands) or stat/ (to read status updates), depending on whether it's a button/switch or a sensor/display.
+</li>
+<li>
+<b>Trailing &gt; (Postfix):</b> Tells the plug-in to append the default Tasmota postfix — typically <i>/POWER</i> (for standard relays/switches).
+</li>
+<li>
+<b>Trailing &gt; + Digits (Indexed Postfix):</b> Used for multi-relay devices (like smart power strips or multi-gang switches). Adding a number after the closing bracket appends that index to the postfix (e.g., <i>/POWER2</i>).
+</li>
+</ul>
+<br>
+<br>
+<b>Quick Examples</b>
+
+Assuming standard Tasmota defaults (<i>cmnd/</i> or <i>stat/</i> as prefixes, and <i>/POWER</i> as the postfix):
+<table>
+<thead>
+<tr>
+<th>What you enter</th><th>What the system actually sends/subscribes</th><th>Use case</th>
+</tr>
+</thead>
+<tr>
+<td>&lt;living_room_lamp&gt;</td></td>cmnd/living_room_lamp/POWER (or stat/...)</td><td>Standard single-switch device</td>
+</tr>
+<tr><td><power_strip>2</td><td>cmnd/power_strip/POWER2</td><td>Second outlet on a multi-relay strip</td>
+</tr>
+<tr>
+<td>&lt;garage_door</td><td>cmnd/garage_door/ (requires manual postfix)<td>Custom commands (e.g., &lt;garage_door/PulseTime)</td>
+</tr>
+<tr>
+<td>tele/sensor_1/SENSOR</td><td>tele/sensor_1/SENSOR (no brackets)</td><td>Full topic—used when bypassing defaults</td>
+</tr>
+</table>
 <br>
 <br>
 To provide additional flexibility in defining a system's topic structure, standard topics can have the prefix and postfix indicators in any position relative to the sub-topic.
