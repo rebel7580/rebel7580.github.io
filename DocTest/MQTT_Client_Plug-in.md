@@ -107,10 +107,10 @@ The plug-in lets you enter just the unique device name — the sub-topic — and
 <b>How the Angle Brackets Work</b>
 <ul>
 <li>
-<b>Leading &lt; (Prefix):</b> Tells the plug-in to prepend the default Tasmota prefix — typically cmnd/ (to send commands) or stat/ (to read status updates), depending on whether it's a button/switch or a sensor/display.
+<b>Leading &lt; (Prefix):</b> Tells the plug-in to prepend the default prefix — typically <i>cmnd/</i> (to send commands) or <i>stat/</i> (to read status updates), depending on whether it's a button/switch or a sensor/display.
 </li>
 <li>
-<b>Trailing &gt; (Postfix):</b> Tells the plug-in to append the default Tasmota postfix — typically <i>/POWER</i> (for standard relays/switches).
+<b>Trailing &gt; (Postfix):</b> Tells the plug-in to append the default postfix — typically <i>/POWER</i> (for standard relays/switches).
 </li>
 <li>
 <b>Trailing &gt; + Digits (Indexed Postfix):</b> Used for multi-relay devices (like smart power strips or multi-gang switches). Adding a number after the closing bracket appends that index to the postfix (e.g., <i>/POWER2</i>).
@@ -122,22 +122,35 @@ The plug-in lets you enter just the unique device name — the sub-topic — and
 
 Assuming standard Tasmota defaults (<i>cmnd/</i> or <i>stat/</i> as prefixes, and <i>/POWER</i> as the postfix):
 <table>
-<thead>
-<tr>
-<th>What you enter</th><th>What the system actually sends/subscribes</th><th>Use case</th>
-</tr>
-</thead>
-<tr>
-<td>&lt;living_room_lamp&gt;</td></td>cmnd/living_room_lamp/POWER (or stat/...)</td><td>Standard single-switch device</td>
-</tr>
-<tr><td><power_strip>2</td><td>cmnd/power_strip/POWER2</td><td>Second outlet on a multi-relay strip</td>
-</tr>
-<tr>
-<td>&lt;garage_door</td><td>cmnd/garage_door/ (requires manual postfix)<td>Custom commands (e.g., &lt;garage_door/PulseTime)</td>
-</tr>
-<tr>
-<td>tele/sensor_1/SENSOR</td><td>tele/sensor_1/SENSOR (no brackets)</td><td>Full topic—used when bypassing defaults</td>
-</tr>
+  <thead>
+    <tr>
+      <th align="left">What you enter</th>
+      <th align="left">What the system actually sends/subscribes to</th>
+      <th align="left">Use case</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>&lt;living_room_lamp&gt;</td>
+      <td><code>cmnd/living_room_lamp/POWER</code> <em>(or <code>stat/...</code>)</em></td>
+      <td>Standard single-switch device</td>
+    </tr>
+    <tr>
+      <td>&lt;power_strip&gt;2</td>
+      <td><code>cmnd/power_strip/POWER2</code></td>
+      <td>Second outlet on a multi-relay strip</td>
+    </tr>
+    <tr>
+      <td>&lt;garage_door</td>
+      <td><code>cmnd/garage_door/</code> <em>(requires manual postfix)</em></td>
+      <td>Custom commands (e.g., <code>&lt;garage_door/PulseTime</code>)</td>
+    </tr>
+    <tr>
+      <td><code>tele/sensor_1/SENSOR</code></td>
+      <td><code>tele/sensor_1/SENSOR</code> <em>(no brackets)</em></td>
+      <td><strong>Full topic</strong>—used when bypassing defaults</td>
+    </tr>
+  </tbody>
 </table>
 <br>
 <br>
