@@ -100,7 +100,7 @@ For example, suppose there is an external light switch (like a Tasmotized Sonoff
 ### Standard and Custom Topics
 
 Topics can be assigned to devices either as abbreviated topics (called "Standard" topics in this help) or full topics.
-Standard topics follow the Tasmota structure and is designed to cut down on repetitive typing when configuring devices.
+Standard topics follow the Tasmota structure and are designed to cut down on repetitive typing when configuring devices.
 The plug-in lets you enter just the unique device name — the sub-topic — and wraps it in angle brackets (&lt; and &gt;) to auto-complete the rest.
 <br>
 <br>
@@ -130,17 +130,17 @@ Assuming standard Tasmota-style defaults (<i>cmnd/</i> or <i>stat/</i> as prefix
   </thead>
   <tbody>
     <tr>
-      <td>&lt;living_room_lamp&gt;</td>
+      <td><b>&lt;</b>living_room_lamp<b>&gt;</b></td>
       <td><code>stat/living_room_lamp/POWER</code><br><code>cmnd/living_room_lamp/POWER</code></td>
       <td>Standard single-switch X-10 internal object</td>
     </tr>
     <tr>
-      <td>&lt;power_strip&gt;2</td>
+      <td><b>&lt;</b>power_strip<b?&gt;2</b></td>
       <td><code>cmnd/power_strip/POWER2</code><br><code>stat/power_strip/POWER2</code></td>
       <td>Second outlet on an external multi-relay strip</td>
     </tr>
     <tr>
-      <td>&lt;garage_door/position</td>
+      <td><b>&lt;</b>garage_door/position</td>
       <td><code>cmnd/garage_door/position</code> (or <code>stat/garage_door/position</code>) <em>(manual postfix)</em></td>
       <td>Custom command</td>
     </tr>
