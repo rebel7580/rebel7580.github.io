@@ -135,7 +135,7 @@ Assuming standard Tasmota-style defaults (<i>cmnd/</i> or <i>stat/</i> as prefix
       <td>Standard single-switch X-10 internal object</td>
     </tr>
     <tr>
-      <td><b>&lt;</b>power_strip<b?&gt;2</b></td>
+      <td><b>&lt;</b>power_strip<b>&gt;2</b></td>
       <td><code>cmnd/power_strip/POWER2</code><br><code>stat/power_strip/POWER2</code></td>
       <td>Second outlet on an external multi-relay strip</td>
     </tr>
