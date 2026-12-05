@@ -137,7 +137,7 @@ Assuming standard Tasmota-style defaults (<i>cmnd/</i> or <i>stat/</i> as prefix
     <tr>
       <td>&lt;power_strip&gt;2</td>
       <td><code>cmnd/power_strip/POWER2</code><br><code>stat/power_strip/POWER2</code></td>
-      <td>Second outlet on a multi-relay strip - external device</td>
+      <td>Second outlet on an external multi-relay strip</td>
     </tr>
     <tr>
       <td>&lt;garage_door/position</td>
@@ -165,24 +165,15 @@ The following are possible (where "T" is the sub-topic):
       &gt;&lt;T       POWER/cmnd/T
 
 </pre>
-To accommodate certain Tasmota devices that have multiple relays or switches, one or more digits can follow the ">" postfix index to specify the relay or switch.
-For example, an external device of this type that sends out state reports like this:
-<pre>
-    stat/FloorLamp/POWER2 ON
-</pre>
-should be set up with this topic structure:
-<pre>
-    &lt;FloorLamp&gt;2
-</pre>
-Devices that send out reports for several "relays" should have separate entries in the <b>Ext Devices Tab</b> for each "relay".
+<B>Note 1:</b> Devices that send out reports for several "relays" should have separate entries in the <b>Ext Devices Tab</b> for each "relay".
 <br>
 <br>
-Note 1:
+Note 2:
 While Tasmota indices are in the range of "1" through "32",
 the plug-in allows any number of digits.
 When using one of the templates where the topic follows a postfix with a relay index, care should be taken to avoid topics that start with a number, as the plug-in won't be able to tell where the index ends and the topic begins.
 <br>
-<br>Note 2:
+<br>Note 3:
 Tasmota considers "POWER1" and "POWER" as the same and interchangeable.
 However, the plug-in treats them as different, meaning "POWER" won't match a full topic containing "POWER1".
 <br>
