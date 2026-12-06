@@ -104,7 +104,8 @@ Standard topics follow the Tasmota structure and are designed to cut down on rep
 The plug-in lets you enter just the unique device name — the sub-topic — and wraps it in angle brackets (&lt; and &gt;) to auto-complete the rest.
 <br>
 <br>
-<b>How the Angle Brackets Work</b>
+<!-- <h4 id="how-the-angle-brackets-work">How the Angle Brackets Work</h4> -->
+#### How the Angle Brackets Work
 <ul>
 <li>
 <b>Leading &lt; (Prefix):</b> Tells the plug-in to prepend the default prefix — typically <i>cmnd/</i> (to send commands) or <i>stat/</i> (to read status updates), depending on whether it's a button/switch or a sensor/display.
@@ -118,6 +119,8 @@ The plug-in lets you enter just the unique device name — the sub-topic — and
 </ul>
 
 <b>Quick Examples</b>
+<!-- <h4 id="quick-examples">Quick Examples</h4> -->
+#### Quick Examples Work
 
 Assuming standard Tasmota-style defaults (<i>cmnd/</i> or <i>stat/</i> as prefixes, and <i>/POWER</i> as the postfix):
 <table>
@@ -151,8 +154,7 @@ Assuming standard Tasmota-style defaults (<i>cmnd/</i> or <i>stat/</i> as prefix
     </tr>
   </tbody>
 </table>
-<br>
-<br>
+
 To provide additional flexibility in defining a system's topic structure, standard topics can have the prefix and postfix indicators in any position relative to the sub-topic.
 The following are possible (where "T" is the sub-topic):
 <pre>
@@ -165,7 +167,7 @@ The following are possible (where "T" is the sub-topic):
       &gt;&lt;T       POWER/cmnd/T
 
 </pre>
-<B>Note 1:</b> Devices that send out reports for several "relays" should have separate entries in the <b>Ext Devices Tab</b> for each "relay".
+Note 1: Devices that send out reports for several "relays" should have separate entries in the <b>Ext Devices Tab</b> for each "relay".
 <br>
 <br>
 Note 2:
