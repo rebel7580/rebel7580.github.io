@@ -102,8 +102,7 @@ For example, suppose there is an external light switch (like a Tasmotized Sonoff
 Topics can be assigned to devices either as abbreviated topics (called "Standard" topics in this help) or full topics.
 Standard topics follow the Tasmota structure and are designed to cut down on repetitive typing when configuring devices.
 The plug-in lets you enter just the unique device name — the sub-topic — and wraps it in angle brackets (&lt; and &gt;) to auto-complete the rest.
-<br>
-<br>
+
 <!-- <h4 id="how-the-angle-brackets-work">How the Angle Brackets Work</h4> -->
 #### How the Angle Brackets Work
 <ul>
@@ -118,7 +117,6 @@ The plug-in lets you enter just the unique device name — the sub-topic — and
 </li>
 </ul>
 
-<b>Quick Examples</b>
 <!-- <h4 id="quick-examples">Quick Examples</h4> -->
 #### Quick Examples Work
 
