@@ -190,35 +190,57 @@ Most of the examples in the rest of this Help follow the Tasmota standard.
 
 <!-- <h3 id="standard-command-topics">Standard Command Topics</h3> -->
 ### Standard Command Topic
+<!-- <h4 id=supported-topic-payloads>Supported Topic &amp; Payloads/h4> -->
 
-The following command topic is supported (using default prefixes and postfixes) with various payloads:
-<pre>
-        Full Topic     Payload
-    cmnd/<i>topic</i>/POWER  ON
-    cmnd/<i>topic</i>/POWER  ON <i>level</i>
-    cmnd/<i>topic</i>/POWER  <i>level</i>
-    cmnd/<i>topic</i>/POWER  OFF
-    cmnd/<i>topic</i>/POWER  TOGGLE
-    cmnd/<i>topic</i>/POWER  empty or "?"** 
-</pre>
-<i>topic</i> is defined during device configuration.
-<br>Payloads are case-insensitive for incoming messages.<br>
-<i>level</i> is expressed as a percentage, 0-100.
-For X-10 devices, it is converted to the <i>next lower</i> discrete level supported.
-Any status message will report back the discrete level as a whole percentage, so it may not match exactly what was received.
-<br>
-** "?" for those external entities that don't allow an empty payload.
-<br>
-<br>
-The plug-in <i>publishes</i> command topics to external devices.
-Usually, after receiving one of these commands, an external device will publish its state.
-The plug-in receives this report by <i>subscribing</i> to the state topic. (See next.)
-A command with an empty payload requests the device to publish its state without changing the state of the device.
-<br>
-<br>
-HomeVision objects <i>subscribe</i> to command topics so that external entities can control them.
-For a full list of Actions based on the received topic and payload, see 
-<a href="MQTT_Actions_int.html">Object Actions.</a>
+#### Supported Topic &amp; Payloads
+<p>With default prefixes (<code>cmnd/</code>) and postfixes (<code>/POWER</code>), the plug-in uses the full topic <code>cmnd/topic/POWER</code> (where <code>topic</code> is set during device configuration) with these payloads:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Payload</th>
+      <th>Behavior</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>ON</code></td>
+      <td>Turns the device/object on.</td>
+    </tr>
+    <tr>
+      <td><code>ON level</code></td>
+      <td>Turns on and sets a level (<code>0–100</code> percent).</td>
+    </tr>
+    <tr>
+      <td><code>level</code></td>
+      <td>Sets the level (<code>0–100</code> percent).</td>
+    </tr>
+    <tr>
+      <td><code>OFF</code></td>
+      <td>Turns the device/object off.</td>
+    </tr>
+    <tr>
+      <td><code>TOGGLE</code></td>
+      <td>Toggles the current state.</td>
+    </tr>
+    <tr>
+      <td><code>empty</code> or <code>?</code></td>
+      <td>Queries current state without changing it (<code>?</code> is for external entities that do not allow empty payloads).</td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- <h4 id=key-rules-details>Key Rules &amp; Details</h4> -->
+#### Key Rules &amp; Details
+<ul>
+  <li><strong>Case-insensitive payloads:</strong> Incoming payloads are not case-sensitive.</li>
+  <li><strong>Level scaling on X-10:</strong> A <code>0–100</code> percentage <code>level</code> on X-10 devices is rounded down to the <strong>next lower discrete level</strong> supported, and status reports return that discrete whole percentage (which may differ from the sent value).</li>
+  <li><strong>External devices:</strong> The plug-in <strong>publishes</strong> command topics to control external devices and <strong>subscribes</strong> to the
+  <a href="#standard-state-topics">Standard State Topic</a>
+  to receive their state reports.</li>
+  <li><strong>HomeVision internal objects:</strong> HomeVision objects <strong>subscribe</strong> to command topics so external MQTT sources can control them (see <a href="MQTT_Actions_int.html">Object Actions.</a>Object Actions</a> for full topic/payload action mappings).</li>
+</ul>
+
 
 <!-- <h3 id="standard-state-topics">Standard State Topics</h3> -->
 ### Standard State Topic
