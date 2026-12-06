@@ -238,7 +238,7 @@ Most of the examples in the rest of this Help follow the Tasmota standard.
   <li><strong>External devices:</strong> The plug-in <strong>publishes</strong> command topics to control external devices and <strong>subscribes</strong> to the
   <a href="#standard-state-topics">Standard State Topic</a>
   to receive their state reports.</li>
-  <li><strong>HomeVision internal objects:</strong> HomeVision objects <strong>subscribe</strong> to command topics so external MQTT sources can control them (see <a href="MQTT_Actions_int.html">Object Actions.</a>Object Actions</a> for full topic/payload action mappings).</li>
+  <li><strong>HomeVision internal objects:</strong> HomeVision objects <strong>subscribe</strong> to command topics so external MQTT sources can control them (see <a href="MQTT_Actions_int.html">Object Actions</a> for full topic/payload action mappings).</li>
 </ul>
 
 
