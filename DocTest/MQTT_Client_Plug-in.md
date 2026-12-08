@@ -244,6 +244,10 @@ Most of the examples in the rest of this Help follow the Tasmota standard.
 <!-- <h3 id="standard-state-topics">Standard State Topics</h3> -->
 ### Standard State Topic
 
+<!-- <h4 id="internal-object-state-publishing">Internal Object State Publishing</h4> -->
+#### Internal Object State Publishing
+<p>Whenever a configured <strong>internal object</strong> changes state, the plug-in <strong>publishes</strong> a state message to reflect its updated state to the MQTT network (subject to the reporting settings and topic configuration on the <strong>Int Objects Tab</strong>).</p>
+
 <!-- <h4 id="external-device-state-subscriptions">External Device State Subscriptions</h4> -->
 #### External Device State Subscriptions
 <ul>
@@ -252,71 +256,43 @@ Most of the examples in the rest of this Help follow the Tasmota standard.
   <li><strong>Action Handling:</strong> When a <code>POWER</code> topic arrives, the plug-in checks the payload and acts according to that device's configuration in the <strong>Ext Devices Tab</strong>. See <a href="MQTT_Actions_ext.html">External Device Actions</a> for the complete mapping of received payloads to actions.</li>
 </ul>
 
-<h4 id="internal-object-state-publishing">Internal Object State Publishing</h4>
-#### Internal Object State Publishing
-<p>Whenever a configured <strong>internal object</strong> changes state, the plug-in <strong>publishes</strong> a state message to reflect its updated state to the MQTT network (subject to the reporting settings and topic configuration on the <strong>Int Objects Tab</strong>).</p>
-
 <!-- <h3 id="result-state-topic">RESULT State Topic</h3> -->
 ### RESULT State Topic
-Certain devices, i.e., those running Tasmota software, usually produce both at POWER state message and a RESULT state message with the POWER info in a JSON formatted payload.
-In fact, RESULT state messages can be sent from the device when many other actions occur.
-<br>
-<br>
-To receive such messages, they must explicitly be entered as a device in the <b>Ext Devices Tab</b> with a <i>custom command</i> defined to process the message.
-<pre>
-          Topic                         Payload
-    stat/<i>topic</i>/RESULT               a JSON string
+Here is how <code>RESULT</code> state messages (such as those from Tasmota devices) are handled:
+<ul>
+  <li><strong>Why they occur:</strong> Devices running Tasmota firmware often send both a <code>POWER</code> state message and a <code>RESULT</code> state message (containing <code>POWER</code> details inside a JSON payload), and <code>RESULT</code> messages can also fire after many other device actions.</li>
+  <li><strong>Topic &amp; Payload Format:</strong> The plug-in receives these on <code>stat/topic/RESULT</code> with a <strong>JSON string</strong> payload.</li>
+  <li><strong>Required Setup:</strong> Each <code>RESULT</code> message stream must be added explicitly as a device in the <strong>Ext Devices Tab</strong> and paired with a <strong>custom command</strong> to parse/process the JSON payload.</li>
+</ul>
 </pre>
 <!-- <h3 id="last-will-and-testament-topic">Last Will and Testament Topic</h3> -->
 ### Last Will and Testament Topic
-For each external device with a <i>standard topic</i>
-that has "Subscribe to Last Will and Testament" checked,
-the plug-in automatically <i>subscribes</i> to
-a <i>Last Will and Testament</i> topic as follows:
-<pre>
-        Full Topic     
-      tele/<i>topic</i>/LWT
-</pre>
-If received, the plug-in looks for a message of "online" or "offline" and attempt to display this message in the <b>Ext Devices Tab</b>.
-<br>
-<br>
-In fact, for standard topics, the exact LWT subscription will be as defined in the device's "topic" field, where "tele" is the prefix (&lt;) and "LWT" is the postfix (&gt;).
-<br>
-<br>
-If the topic is not in the form of a standard topic,
-the "Subscribe to Last Will and Testament" checkbox has no effect.
-<br>
-<br>
-LWT is not supported for internal objects.
+Here is how <strong>Last Will and Testament (LWT)</strong> subscriptions work:
+<ul>
+  <li><strong>Topic Format:</strong> For an external device using a <strong>standard topic</strong> with <strong>Subscribe to Last Will and Testament</strong> checked, the plug-in subscribes to <code>tele/topic/LWT</code> (using <code>tele</code> as the prefix <code>&lt;</code> and <code>LWT</code> as the postfix <code>&gt;</code> around the configured <code>topic</code>).
+  </li>
+  <li><strong>Payload Handling:</strong> When an LWT message arrives, the plug-in checks for <code>online</code> or <code>offline</code> and attempts to show that status on the <strong>Ext Devices Tab</strong>.
+  </li>
+  <li><strong>Standard Topics Only:</strong> If the device does not use a standard topic format, the <strong>Subscribe to Last Will and Testament</strong> checkbox has no effect.
+  </li>
+  <li><strong>External Devices Only:</strong> Last Will and Testament is <strong>not supported</strong> for internal objects.
+  </li>
+</ul>.
 <!-- <h3 id="special-homevision-Topic">Special "homevision" Topic</h3> -->
 ### Special "homevision" Topic
-The MQTT Plug-in automatically subscribes to:
-<pre>
-        Full Topic
-    cmnd/homevision/#
-</pre>
-When a message is received in the form:
-<pre>
-        Full Topic                           Payload
-    cmnd/homevision/<i>object_type</i>/POWER      empty or "?"
-    cmnd/homevision/POWER                  empty or "?"
-</pre>
+Here is how the  <code>cmnd/homevision/#</code> subscription works for state syncing and actions:</p>
+<ul>
+  <li><strong>Wildcard Subscription:</strong> The MQTT Plug-in automatically subscribes to <code>cmnd/homevision/#</code>.</li>
+  <li><strong>State Query Topics:</strong> Sending an <strong>empty</strong> or <code>?</code> payload to <code>cmnd/homevision/object_type/POWER</code> or <code>cmnd/homevision/POWER</code> prompts the plug-in to publish a state message for each matching defined object (or across all supported object types when <code>object_type</code> is omitted).</li>
+  <li><strong>Supported <code>object_type</code> Values:</strong> <code>x10</code>, <code>light</code>, <code>var</code>, <code>flag</code>, <code>hvac</code>, <code>temp</code>, <code>analog</code>, <code>timer</code>, <code>input</code>, or <code>output</code>.</li>
+  <li><strong>Scope &amp; Exclusions:</strong> Only objects configured in the <strong>Int Objects Tab</strong> are reported. <strong>Macros</strong>, <strong>Scheduled Events</strong>, <strong>Periodic Events</strong>, and <strong>IR</strong> have no state and are never reported. This lets external MQTT clients quickly sync their states with HomeVision.</li>
+  <li>Publishing a <code>trigger string</code> payload to <code>cmnd/homevision/action</code> causes the MQTT Plug-in to execute that trigger string (see <strong>Homevision Action Topic</strong> in the documentation for full details).
+  </li>
+</ul>
+Here is how the  <code>cmnd/homevision/#</code> subscription works for state syncing and actions:</p>
 
-for each defined object matching <i>object_type</i>
-(one of
-x10, light, var, flag, hvac, temp, analog, timer, input or output)
-or for all of these object types if not specified, the plug-in will <i>publish</i> a state message for each object to indicate its current state.
-<i>Only those objects specified in the <b>Int Objects Tab</b> are reported</i>.
-Macros, Scheduled Events, Periodic Events and IR are never reported as they have no "state".
-This feature can be used by an MQTT entity to quickly sync up with HomeVision object states.
-<br>
-<br>
-When a message is received in the form:
-<pre>
-        Full Topic                           Payload
-    cmnd/homevision/action                trigger string
-</pre>
-the MQTT Plug-in will execute the trigger string.
+<h3>Action Topic Handling</h3>
+<p>Publishing a <code>trigger string</code> payload to <code>cmnd/homevision/<b>action</b></code> causes the MQTT Plug-in to execute that trigger string (see <strong>Homevision Action Topic</strong> in the documentation for full details).</p>
 See <a href="#homevision-action-topic">Homevision Action Topic</a> for details.
 
 <!-- <h3 id="special-counting-Topic">Special Counting Topic</h3> -->
