@@ -293,24 +293,19 @@ Here is how the  <code>cmnd/homevision/#</code> subscription works for state syn
 
 <!-- <h3 id="special-counting-Topic">Special Counting Topic</h3> -->
 ### Special Counting Payload
-The MQTT Plug-in has special handling to provide a "counting" feature.
-Certain MQTT messages will <i>increment</i> selected variable(s) each time the message is received. To activate this feature,
-create either an external device or internal object with either one or two variables selected.
-Then, in the "Count Payload Text" of the <b>Settings Tab</b>, enter the text that will indicate "Count".
-For external devices, receiving a "stat" or "tele" "POWER" message that has its first word in the payload matching "Count Payload Text" will cause the selected variable(s) to increment.
-For internal objects, a "cmnd" "Power" message will do the same.
-<br>
-<br>
-For example, if "Count Payload Text" is set to "CYCLE", and an internal object is created with Var-100 and Var-101 assigned to it but re-named "Watchdog",
-then when the following is received:
-<pre>
-    cmnd/Watchdog/POWER CYCLE
-</pre>
-Var-100 and Var-101 are incremented.
-<br>
-<br>
-Note: Other messages that would set variables assigned to this topic will continue to do so.
-This can be used to advantage; sending a "cmnd" "POWER" message with a payload of "0" would "reset" the variables so subsequent "Count" messages would start from zero.
+The <strong>Special Counting Payload</strong> can be used to "auto-increment" varibles.
+Here is how the feature works:
+
+<ul>
+  <li><strong>Setup:</strong> Create an external device or internal object configured with <strong>one or two variables</strong> selected, and enter the trigger string in <strong>Count Payload Text</strong> on the <strong>Settings Tab</strong>.</li>
+  <li><strong>External Devices:</strong> When a <code>stat</code> or <code>tele</code> <code>POWER</code> message arrives whose <strong>first payload word</strong> matches <strong>Count Payload Text</strong>, the assigned variable(s) increment.</li>
+  <li><strong>Internal Objects:</strong> When a <code>cmnd</code> <code>Power</code> message arrives matching <strong>Count Payload Text</strong>, the assigned variable(s) increment.</li>
+</ul>
+
+<ul>
+  <li><strong>Example:</strong> With <strong>Count Payload Text</strong> set to <code>CYCLE</code> and an internal object assigned <code>Var-100</code> and <code>Var-101</code> (renamed <code>Watchdog</code>), publishing <code>CYCLE</code> to <code>cmnd/Watchdog/POWER</code> increments <code>Var-100</code> and <code>Var-101</code>as a 16-bit number.</li>
+  <li><strong>Resetting:</strong> Other messages that set assigned variables continue to work normally — so, for example, sending a payload of <code>0</code> resets the variable(s) so later count messages start again from zero.</li>
+</ul>
 <!-- <h2 id="configuring-devices">Configuring Devices</h2> -->
 ## Configuring Devices
 
