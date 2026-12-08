@@ -241,20 +241,21 @@ Most of the examples in the rest of this Help follow the Tasmota standard.
   <li><strong>HomeVision internal objects:</strong> HomeVision objects <strong>subscribe</strong> to command topics so external MQTT sources can control them (see <a href="MQTT_Actions_int.html">Object Actions</a> for full topic/payload action mappings).</li>
 </ul>
 
-
 <!-- <h3 id="standard-state-topics">Standard State Topics</h3> -->
 ### Standard State Topic
-For each external device, the plug-in <i>subscribes</i> to the following topic (assuming &lt;<i>topic</i>&gt; in the "Topic" field):
-<pre>
-        Full Topic                     Payload
-    stat/<i>topic</i>/POWER<i>x</i>           OFF/ON/ON <i>level</i>/<i>level</i>
-</pre>
-When a POWER topic is received, the plug-in looks for a message of "on" or "off" and takes action according to the device's settings in the <b>Ext Devices Tab</b>.
-For a full list of Actions based on the received topic and payload, see
-<a href="MQTT_Actions_ext.html">External Device Actions.</a> 
-<br>
-<br>
-When an internal object changes state, the plug-in will <i>publish</i> a state message to indicate the object's new state.
+
+<!-- <h4 id="external-device-state-subscriptions">External Device State Subscriptions</h4> -->
+#### External Device State Subscriptions
+<ul>
+  <li><strong>Subscribed Topic:</strong> For each external device configured with <code>&lt;topic&gt;</code> in its <strong>Topic</strong> field, the plug-in subscribes to <code>stat/topic/POWERx</code> (where <code>x</code> indicates the power suffix, as applicable).</li>
+  <li><strong>Expected Payloads:</strong> <code>OFF</code>, <code>ON</code>, <code>ON level</code>, or <code>level</code>.</li>
+  <li><strong>Action Handling:</strong> When a <code>POWER</code> topic arrives, the plug-in checks the payload and acts according to that device's configuration in the <strong>Ext Devices Tab</strong>. See <a href="MQTT_Actions_ext.html">External Device Actions</a> for the complete mapping of received payloads to actions.</li>
+</ul>
+
+<h4 id="internal-object-state-publishing">Internal Object State Publishing</h4>
+#### Internal Object State Publishing
+<p>Whenever a configured <strong>internal object</strong> changes state, the plug-in <strong>publishes</strong> a state message to reflect its updated state to the MQTT network (subject to the reporting settings and topic configuration on the <strong>Int Objects Tab</strong>).</p>
+
 <!-- <h3 id="result-state-topic">RESULT State Topic</h3> -->
 ### RESULT State Topic
 Certain devices, i.e., those running Tasmota software, usually produce both at POWER state message and a RESULT state message with the POWER info in a JSON formatted payload.
