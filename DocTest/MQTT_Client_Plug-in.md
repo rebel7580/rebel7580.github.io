@@ -252,7 +252,7 @@ Most of the examples in the rest of this Help follow the Tasmota standard.
 #### External Device State Subscriptions
 <ul>
   <li><strong>Subscribed Topic:</strong> For each external device configured with <code>&lt;topic&gt;</code> in its <strong>Topic</strong> field, the plug-in subscribes to <code>stat/topic/POWERx</code> (where <code>x</code> indicates the power suffix, as applicable).</li>
-  <li><strong>Expected Payloads:</strong> <code>OFF</code>, <code>ON</code>, <code>ON level</code>, or <code>level</code>.</li>
+  <li><strong>Expected Payloads:</strong> <code>OFF</code>, <code>ON</code>, <code>ON level</code>, or <code>level</code> (case insensitive).</li>
   <li><strong>Action Handling:</strong> When a <code>POWER</code> topic arrives, the plug-in checks the payload and acts according to that device's configuration in the <strong>Ext Devices Tab</strong>. See <a href="MQTT_Actions_ext.html">External Device Actions</a> for the complete mapping of received payloads to actions.</li>
 </ul>
 
@@ -260,40 +260,36 @@ Most of the examples in the rest of this Help follow the Tasmota standard.
 ### RESULT State Topic
 Here is how <code>RESULT</code> state messages (such as those from Tasmota devices) are handled:
 <ul>
-  <li><strong>Why they occur:</strong> Devices running Tasmota firmware often send both a <code>POWER</code> state message and a <code>RESULT</code> state message (containing <code>POWER</code> details inside a JSON payload), and <code>RESULT</code> messages can also fire after many other device actions.</li>
-  <li><strong>Topic &amp; Payload Format:</strong> The plug-in receives these on <code>stat/topic/RESULT</code> with a <strong>JSON string</strong> payload.</li>
+  <li><strong>Why they occur:</strong> Devices running Tasmota firmware often send both a <code>POWER</code> state message and a <code>RESULT</code> state message (containing <code>POWER</code> details inside a JSON payload).
+  <code>RESULT</code> messages can also fire after many other device actions.</li>
+  <li><strong>Topic &amp; Payload Format:</strong> The plug-in receives these on <code>stat/topic/RESULT</code> with a JSON string payload.</li>
   <li><strong>Required Setup:</strong> Each <code>RESULT</code> message stream must be added explicitly as a device in the <strong>Ext Devices Tab</strong> and paired with a <strong>custom command</strong> to parse/process the JSON payload.</li>
 </ul>
-</pre>
 <!-- <h3 id="last-will-and-testament-topic">Last Will and Testament Topic</h3> -->
 ### Last Will and Testament Topic
 Here is how <strong>Last Will and Testament (LWT)</strong> subscriptions work:
 <ul>
   <li><strong>Topic Format:</strong> For an external device using a <strong>standard topic</strong> with <strong>Subscribe to Last Will and Testament</strong> checked, the plug-in subscribes to <code>tele/topic/LWT</code> (using <code>tele</code> as the prefix <code>&lt;</code> and <code>LWT</code> as the postfix <code>&gt;</code> around the configured <code>topic</code>).
   </li>
-  <li><strong>Payload Handling:</strong> When an LWT message arrives, the plug-in checks for <code>online</code> or <code>offline</code> and attempts to show that status on the <strong>Ext Devices Tab</strong>.
+  <li><strong>Payload Handling:</strong> When an LWT message arrives, the plug-in checks for <code>online</code> or <code>offline</code> and attempts to show that status on the <strong>Ext Devices Tab</strong>. No other action is taken.
   </li>
   <li><strong>Standard Topics Only:</strong> If the device does not use a standard topic format, the <strong>Subscribe to Last Will and Testament</strong> checkbox has no effect.
   </li>
   <li><strong>External Devices Only:</strong> Last Will and Testament is <strong>not supported</strong> for internal objects.
   </li>
-</ul>.
+</ul>
 <!-- <h3 id="special-homevision-Topic">Special "homevision" Topic</h3> -->
 ### Special "homevision" Topic
 Here is how the  <code>cmnd/homevision/#</code> subscription works for state syncing and actions:</p>
 <ul>
   <li><strong>Wildcard Subscription:</strong> The MQTT Plug-in automatically subscribes to <code>cmnd/homevision/#</code>.</li>
-  <li><strong>State Query Topics:</strong> Sending an <strong>empty</strong> or <code>?</code> payload to <code>cmnd/homevision/object_type/POWER</code> or <code>cmnd/homevision/POWER</code> prompts the plug-in to publish a state message for each matching defined object (or across all supported object types when <code>object_type</code> is omitted).</li>
+  <li><strong>State Query Topics:</strong> Receiving an <strong>empty</strong> or <code>?</code> payload to <code>cmnd/homevision/object_type/POWER</code> or <code>cmnd/homevision/POWER</code> prompts the plug-in to publish a state message for each matching defined object (or across all supported object types when <code>object_type</code> is omitted).</li>
   <li><strong>Supported <code>object_type</code> Values:</strong> <code>x10</code>, <code>light</code>, <code>var</code>, <code>flag</code>, <code>hvac</code>, <code>temp</code>, <code>analog</code>, <code>timer</code>, <code>input</code>, or <code>output</code>.</li>
   <li><strong>Scope &amp; Exclusions:</strong> Only objects configured in the <strong>Int Objects Tab</strong> are reported. <strong>Macros</strong>, <strong>Scheduled Events</strong>, <strong>Periodic Events</strong>, and <strong>IR</strong> have no state and are never reported. This lets external MQTT clients quickly sync their states with HomeVision.</li>
-  <li>Publishing a <code>trigger string</code> payload to <code>cmnd/homevision/action</code> causes the MQTT Plug-in to execute that trigger string (see <strong>Homevision Action Topic</strong> in the documentation for full details).
+  <li>Publishing a <code>trigger string</code> payload to <code>cmnd/homevision/<b>action</b></code> causes the MQTT Plug-in to execute that trigger string.
+  See <a href="#homevision-action-topic">Homevision Action Topic</a> for details.
   </li>
 </ul>
-Here is how the  <code>cmnd/homevision/#</code> subscription works for state syncing and actions:</p>
-
-<h3>Action Topic Handling</h3>
-<p>Publishing a <code>trigger string</code> payload to <code>cmnd/homevision/<b>action</b></code> causes the MQTT Plug-in to execute that trigger string (see <strong>Homevision Action Topic</strong> in the documentation for full details).</p>
-See <a href="#homevision-action-topic">Homevision Action Topic</a> for details.
 
 <!-- <h3 id="special-counting-Topic">Special Counting Topic</h3> -->
 ### Special Counting Payload
