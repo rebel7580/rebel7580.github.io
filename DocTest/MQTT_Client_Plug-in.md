@@ -300,11 +300,8 @@ Here is how the feature works:
   <li><strong>Setup:</strong> Create an external device or internal object configured with <strong>one or two variables</strong> selected, and enter the trigger string in <strong>Count Payload Text</strong> on the <strong>Settings Tab</strong>.</li>
   <li><strong>External Devices:</strong> When a <code>stat</code> or <code>tele</code> <code>POWER</code> message arrives whose <strong>first payload word</strong> matches <strong>Count Payload Text</strong>, the assigned variable(s) increment.</li>
   <li><strong>Internal Objects:</strong> When a <code>cmnd</code> <code>Power</code> message arrives matching <strong>Count Payload Text</strong>, the assigned variable(s) increment.</li>
-</ul>
-
-<ul>
-  <li><strong>Example:</strong> With <strong>Count Payload Text</strong> set to <code>CYCLE</code> and an internal object assigned <code>Var-100</code> and <code>Var-101</code> (renamed <code>Watchdog</code>), publishing <code>CYCLE</code> to <code>cmnd/Watchdog/POWER</code> increments <code>Var-100</code> and <code>Var-101</code>as a 16-bit number.</li>
   <li><strong>Resetting:</strong> Other messages that set assigned variables continue to work normally — so, for example, sending a payload of <code>0</code> resets the variable(s) so later count messages start again from zero.</li>
+  <li><strong>Example:</strong> With <strong>Count Payload Text</strong> set to <code>CYCLE</code> and an internal object assigned <code>Var-100</code> and <code>Var-101</code> (renamed <code>Watchdog</code>), publishing <code>CYCLE</code> to <code>cmnd/Watchdog/POWER</code> increments <code>Var-100</code> and <code>Var-101</code>as a 16-bit number.</li>
 </ul>
 <!-- <h2 id="configuring-devices">Configuring Devices</h2> -->
 ## Configuring Devices
