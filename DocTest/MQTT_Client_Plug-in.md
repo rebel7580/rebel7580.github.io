@@ -293,7 +293,7 @@ Here is how the  <code>cmnd/homevision/#</code> subscription works for state syn
 
 <!-- <h3 id="special-counting-Topic">Special Counting Topic</h3> -->
 ### Special Counting Payload
-The <strong>Special Counting Payload</strong> can be used to "auto-increment" varibles.
+The <strong>Special Counting Payload</strong> can be used to "auto-increment" variables.
 Here is how the feature works:
 
 <ul>
