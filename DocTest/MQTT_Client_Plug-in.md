@@ -26,7 +26,6 @@
     * Controlling Devices
       * Device/Object Display Area
       * Serial Control
-      * NetIO
       * Sending Generic MQTT Messages
       * Custom Processing of Received Messages
         * Custom Commands
@@ -46,7 +45,7 @@
 
 <p>
     The MQTT client plug-in connects MQTT devices with HomeVision. You can control MQTT
-    devices from the HomeVision schedule or NetIO, and control HomeVision objects (like
+    devices from the HomeVision schedule, and control HomeVision objects (like
     X-10 and flags) from MQTT. The actions plug-in must be enabled to control internal
     objects.
   </p>
@@ -68,8 +67,7 @@
     </li>
 
     <li>
-      <strong>Generic topics:</strong> Sends standalone messages from schedules, NetIO, or
-      custom plug-ins.
+      <strong>Generic topics:</strong> Sends standalone messages from schedules, or custom plug-ins.
     </li>
   </ul>
 
@@ -324,7 +322,7 @@ Add only those objects that need to be visible to or acted on by the MQTT networ
 X-10 object IDs show with their A-P house/unit code format.
 Input and Output object IDs have an "I" or "O" prepended to their usual A-Q codes to distinguish them from X-10 ids.
 Other objects show using a "Fake" code of the first two letters of their standard HV object type name. For example, Custom Lights show as "LI".
-</li><li><i>Object Name</i> is the name of the object for use by serial and NetIO commands.
+</li><li><i>Object Name</i> is the name of the object for use by serial commands.
 It must be unique among both external and internal names. It can be the same as the topic, but cannot contain "<", ">", "/" or spaces.
 Alphanumeric and the underscore are the only allowed characters.
 <i>Object Name</i> cannot be "pub", "sub" or "unsub"; these are reserved keywords for sending generic MQTT messages.
@@ -394,7 +392,7 @@ with a rate that is a compromise between the amount of update commands sent vs f
 <!-- <h3 id="ext-devices-tab">Ext Devices Tab</h3> -->
 ### Ext Devices Tab
 This tab contains a list of supported external devices.
-<i>Device Name</i> is the name of the device for use by serial and NetIO commands.
+<i>Device Name</i> is the name of the device for use by serial commands.
 It must be unique among both external and internal device names.
 See below for Name rules.
 <i>Topic</i> is the topic used for publishing and subscribing.
@@ -427,7 +425,7 @@ To help with this, a new device will have "<>" already inserted in the topic fie
 </li><li>A topic with <i>custom</i> processing of received messages MAY contain "#" or "+" MQTT wildcards, since it will only be subscribed to.
 Use of wildcards should adhere to the MQTT standards.
 However, care should be taken when using them. It's probably a bad idea to have "#" as a topic, as it will subscribe to EVERYTHING!
-</li><li>Device <i>Names</i>, not topics, are used by NetIO and serial commands to publish commands to MQTT devices.
+</li><li>Device <i>Names</i>, not topics, are used by serial commands to publish commands to MQTT devices.
 If the topic is simple and descriptive, it can be copied to the <i>Name</i> field.
 If the topic is multi-level, <i>Name</i> must be simpler.
 <i>Name</i> cannot contain "<", ">", "/" or spaces.
@@ -525,7 +523,7 @@ The file name is "MQTTLogYYMMDD", with an extension determined by "Log File Exte
 If "Log File Extension" is empty, the file will have a ".txt" extension if HomeVisionXL is running in Windows,
 and no extension if running in Linux.
 <ul><li>Only messages for devices/objects that have their "Log sent messages" or "Log received messages" options checked are logged.
-This includes messages sent via the "right-click" menu, serial or NetIO.
+This includes messages sent via the "right-click" menu or serial.
 </li><li>"Subscribe" and "Unsubscribe" messages are not logged.
 </li><li>Received messages to "cmnd/homevision/#" are always logged.
 However, responses to this command are determined by the affected objects' settings.
@@ -788,73 +786,6 @@ Example:
 Backslashes in the payload portion should be "escaped" by another backslash (e.g., "\\").
 </li>
 </ul>
-
-<!-- <h3 id="netio">NetIO</h3> -->
-### NetIO
-<b><i>
-NOTE: While the NetIO application is no longer supported by its developers,
-it still works and the NetIO plug-in may still be useful to those still using the app.
-</i></b>
-<br>
-<br>
-MQTT devices can be controlled via NetIO using a "netioaction" command in the NetIO application.
-All forms of the serial commands are available for NetIO as well.
-<br>
-<br>
-For example, to have a button set up to toggle a device <i>named</i> "sonoff1",
-the button's <i>sends</i> attribute would be set to:
-<pre>
-    sends: netioaction mqtt sonoff1 toggle
-</pre>
-"mqtt" is whatever the "Netio string" is defined as.
-"toggle" or "2", "on" or "1", "off" or "0", "on {level}" and "state" are allowed.
-<br>
-<br>
-The device <i>name</i> is case-insensitive when matching a device <i>name</i> in the Device list.
-The <i>command</i> portion is sent as-is, case-wise.
-<br>
-<br>
-The state of the device can get retrieved by:
-<pre>
-    reads: get mqtt sonoff1
-</pre>
-The <i>get</i> command will return the object's state string, depending on the state of the device.
-<br>
-<br>
-Note: This is a "convenience" command, since it actually just reads the state of the Flag or Variable associated with an external device,
-or the state of an internal object.
-For external devices, if no flag or variable are associated, an empty string is returned.
-If the device's state has not yet been reported, the last value of the Flag or Variable will be returned.
-<br>
-<br>
-Also note that this command is essentially the same as the more direct gets:
-<pre>
-    reads:  get var state <i>var#</i>
-</pre>
-or
-<pre>
-    reads:  get flag state <i>flag#</i>
-</pre>
-or
-<pre>
-    reads:  get x10 state <i>id#</i>
-</pre>
-except that no NetIO Custom Returns processing is done.
-So the direct object gets are probably better to use than the MQTT versions.
-<br>
-<br>
-Generic MQTT messages can be sent via NetIO using a "netioaction" command in the NetIO application in a similar way as serial commands.
-<br>
-<br>
-Examples:
-<pre>
-    sends:  netioaction mqtt sub tele/somedevice/state mycb
-    sends:  netioaction mqtt unsub tele/somedevice/state mycb
-    sends:  netioaction mqtt pub {cmnd/living room/POWER} some payload info
-    sends:  netioaction mqtt pub {cmnd/living room/POWER} some payload info retain
-</pre>
-Note: For NetIO, a topic with spaces must be enclosed by braces {}.
-Double-quotes are not allowed due to the way NetIO handles arguments of the netioaction command.
 
 <!-- <h3 id="custom-processing-of-received-messages">Custom Processing of Received Messages</h3> -->
 ### Custom Processing of Received Messages
