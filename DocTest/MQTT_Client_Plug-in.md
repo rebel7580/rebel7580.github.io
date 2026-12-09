@@ -58,15 +58,15 @@
 
   <ul>
     <li>
+      <strong>Internal objects:</strong> Acts as a proxy. It subscribes to command
+      topics to control HomeVision objects and publishes status topics when their state
+      changes.
+    </li>    <li>
       <strong>External devices:</strong> Acts as a controller. It publishes command
       topics to control devices and subscribes to status topics to track state changes
       through actions, flags, variables, or macros.
     </li>
-    <li>
-      <strong>Internal objects:</strong> Acts as a proxy. It subscribes to command
-      topics to control HomeVision objects and publishes status topics when their state
-      changes.
-    </li>
+
     <li>
       <strong>Generic topics:</strong> Sends standalone messages from schedules, NetIO, or
       custom plug-ins.
@@ -144,6 +144,9 @@ Assuming standard Tasmota-style defaults (<i>cmnd/</i> or <i>stat/</i> as prefix
     </tr>
   </tbody>
 </table>
+
+<!-- <h4 id="standard-topic-structure">Standard Topic Structure</h4> -->
+#### Standard Topic Structure
 
 To provide additional flexibility in defining a system's topic structure, standard topics can have the prefix and postfix indicators in any position relative to the sub-topic.
 The following are possible (where "T" is the sub-topic):
