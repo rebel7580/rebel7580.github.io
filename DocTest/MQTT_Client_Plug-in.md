@@ -160,19 +160,21 @@ The following are possible (where "T" is the sub-topic):
       &gt;&lt;T       POWER/cmnd/T
 
 </pre>
-Note 1: Devices that send out reports for several "relays" should have separate entries in the <b>Ext Devices Tab</b> for each "relay".
+<b>Note 1</b>: Devices that send out reports for several "relays" should have separate entries in the <b>Ext Devices Tab</b> for each "relay".
 <br>
 <br>
-Note 2:
+<b>Note 2</b>:
 While Tasmota indices are in the range of "1" through "32",
 the plug-in allows any number of digits.
 When using one of the templates where the topic follows a postfix with a relay index, care should be taken to avoid topics that start with a number, as the plug-in won't be able to tell where the index ends and the topic begins.
 <br>
-<br>Note 3:
+<br>
+<b>Note 3</b>:
 Tasmota considers "POWER1" and "POWER" as the same and interchangeable.
 However, the plug-in treats them as different, meaning "POWER" won't match a full topic containing "POWER1".
 <br>
 <br>
+<b>Note 4</b>:
 If a topic has only a "<" OR a ">", then only the appropriate
 prefix OR postfix is automatically added.
 Otherwise, the topic is used as-is without any additional portions prepended/appended to it.
