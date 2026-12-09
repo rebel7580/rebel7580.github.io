@@ -528,7 +528,7 @@ This includes messages sent via the "right-click" menu or serial.
 </li><li>Received messages to "cmnd/homevision/#" are always logged.
 However, responses to this command are determined by the affected objects' settings.
 </li></ul>
-</li><li>"Netio string", "Serial string prefix string", and "Serial string terminator character(s)" are set to reasonable defaults and probably don't need to be changed, except in the rare case that they conflict with other plug-ins.
+</li><li>"Netio string" (deprecated), "Serial string prefix string", and "Serial string terminator character(s)" are set to reasonable defaults and probably don't need to be changed, except in the rare case that they conflict with other plug-ins.
 </li></ul>
 
 <!-- <h3 id="Pub-Sub Tab">Pub/Sub Tab</h3> -->
