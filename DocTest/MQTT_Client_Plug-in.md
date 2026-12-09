@@ -148,7 +148,7 @@ Assuming standard Tasmota-style defaults (<i>cmnd/</i> or <i>stat/</i> as prefix
     <tr>
       <td>tele/sensor_1/SENSOR</td>
       <td><code>tele/sensor_1/SENSOR</code> <em>(no brackets)</em></td>
-      <td><strong>Full topic</strong>—used when bypassing defaults</td>
+      <td><strong>Full topic</strong>-used when bypassing defaults</td>
     </tr>
   </tbody>
 </table>
@@ -190,16 +190,17 @@ Most of the examples in the rest of this Help follow the Tasmota standard.
 
 <!-- <h3 id="standard-command-topics">Standard Command Topics</h3> -->
 ### Standard Command Topic
-<!-- <h4 id=supported-topic-payloads>Supported Topic &amp; Payloads/h4> -->
 
+<!-- <h4 id="supported-topic-payloads">Supported Topic &amp; Payloads</h4> -->
 #### Supported Topic &amp; Payloads
-<p>With default prefixes (<code>cmnd/</code>) and postfixes (<code>/POWER</code>), the plug-in uses the full topic <code>cmnd/topic/POWER</code> (where <code>topic</code> is set during device configuration) with these payloads:</p>
-
+With default prefixes (<code>cmnd/</code>) and postfixes (<code>/POWER</code>), the plug-in uses the full topic <code>cmnd/topic/POWER</code> (where <code>topic</code> is set during device configuration) with these <i>typical</i> payloads:
+<br>
+<br>
 <table>
   <thead>
     <tr>
       <th>Payload</th>
-      <th>Behavior</th>
+      <td><b>Behavior</b></td>
     </tr>
   </thead>
   <tbody>
@@ -229,7 +230,9 @@ Most of the examples in the rest of this Help follow the Tasmota standard.
     </tr>
   </tbody>
 </table>
-
+<br>
+See <a href="MQTT_Actions_int.html">Internal Object Actions</a> for full topic/payload action mappings.
+ 
 <!-- <h4 id=key-rules-details>Key Rules &amp; Details</h4> -->
 #### Key Rules &amp; Details
 <ul>
@@ -238,7 +241,7 @@ Most of the examples in the rest of this Help follow the Tasmota standard.
   <li><strong>External devices:</strong> The plug-in <strong>publishes</strong> command topics to control external devices and <strong>subscribes</strong> to the
   <a href="#standard-state-topics">Standard State Topic</a>
   to receive their state reports.</li>
-  <li><strong>HomeVision internal objects:</strong> HomeVision objects <strong>subscribe</strong> to command topics so external MQTT sources can control them (see <a href="MQTT_Actions_int.html">Object Actions</a> for full topic/payload action mappings).</li>
+  <li><strong>HomeVision internal objects:</strong> HomeVision objects <strong>subscribe</strong> to command topics so external MQTT sources can control them.</li>
 </ul>
 
 <!-- <h3 id="standard-state-topics">Standard State Topics</h3> -->
@@ -246,24 +249,24 @@ Most of the examples in the rest of this Help follow the Tasmota standard.
 
 <!-- <h4 id="internal-object-state-publishing">Internal Object State Publishing</h4> -->
 #### Internal Object State Publishing
-<p>Whenever a configured <strong>internal object</strong> changes state, the plug-in <strong>publishes</strong> a state message to reflect its updated state to the MQTT network (subject to the reporting settings and topic configuration on the <strong>Int Objects Tab</strong>).</p>
+Whenever a configured <strong>internal object</strong> changes state, the plug-in <strong>publishes</strong> one or two state messages to reflect its updated state to the MQTT network (subject to the reporting settings and topic configuration in the <strong>Settings</strong> and <strong>Int Objects</strong> tabs.)
 
 <!-- <h4 id="external-device-state-subscriptions">External Device State Subscriptions</h4> -->
 #### External Device State Subscriptions
 <ul>
   <li><strong>Subscribed Topic:</strong> For each external device configured with <code>&lt;topic&gt;</code> in its <strong>Topic</strong> field, the plug-in subscribes to <code>stat/topic/POWERx</code> (where <code>x</code> indicates the power suffix, as applicable).</li>
-  <li><strong>Expected Payloads:</strong> <code>OFF</code>, <code>ON</code>, <code>ON level</code>, or <code>level</code> (case insensitive).</li>
-  <li><strong>Action Handling:</strong> When a <code>POWER</code> topic arrives, the plug-in checks the payload and acts according to that device's configuration in the <strong>Ext Devices Tab</strong>. See <a href="MQTT_Actions_ext.html">External Device Actions</a> for the complete mapping of received payloads to actions.</li>
+  <li><strong>Expected Payloads:</strong> <code>OFF</code>, <code>ON</code>, <code>ON level</code>, or <code>level</code> (case-insensitive).</li>
+  <li><strong>Action Handling:</strong> When a <code>POWER</code> topic arrives, the plug-in checks the payload and acts according to that device's configuration in the <strong>Ext Devices Tab</strong>.</li>
 </ul>
-
-<!-- <h3 id="result-state-topic">RESULT State Topic</h3> -->
-### RESULT State Topic
-Here is how <code>RESULT</code> state messages (such as those from Tasmota devices) are handled:
+See <a href="MQTT_Actions_ext.html">External Device Actions</a> for the complete mapping of received payloads to actions.
+<!-- <h3 id="incoming-result-state-topic">Incoming RESULT State Topic</h3> -->
+### Incoming RESULT State Topic
+Here is how incoming <code>RESULT</code> state messages (such as those from Tasmota devices) are handled:
 <ul>
   <li><strong>Why they occur:</strong> Devices running Tasmota firmware often send both a <code>POWER</code> state message and a <code>RESULT</code> state message (containing <code>POWER</code> details inside a JSON payload).
   <code>RESULT</code> messages can also fire after many other device actions.</li>
   <li><strong>Topic &amp; Payload Format:</strong> The plug-in receives these on <code>stat/topic/RESULT</code> with a JSON string payload.</li>
-  <li><strong>Required Setup:</strong> Each <code>RESULT</code> message stream must be added explicitly as a device in the <strong>Ext Devices Tab</strong> and paired with a <strong>custom command</strong> to parse/process the JSON payload.</li>
+  <li><strong>Payload Handling:</strong> Each <code>RESULT</code> message stream must be added explicitly as a device in the <strong>Ext Devices Tab</strong> and paired with a <strong>custom command</strong> to parse/process the JSON payload.</li>
 </ul>
 <!-- <h3 id="last-will-and-testament-topic">Last Will and Testament Topic</h3> -->
 ### Last Will and Testament Topic
@@ -280,18 +283,27 @@ Here is how <strong>Last Will and Testament (LWT)</strong> subscriptions work:
 </ul>
 <!-- <h3 id="special-homevision-Topic">Special "homevision" Topic</h3> -->
 ### Special "homevision" Topic
-Here is how the  <code>cmnd/homevision/#</code> subscription works for state syncing and actions:</p>
+ This topic lets external MQTT clients (like Home Assistant, for example) quickly sync their states with HomeVision and provides a way to execute <strong>action</strong> commands.
+ <br>
+ <br>
+ Here is how the <code>cmnd/homevision/#</code> subscription works for state syncing and actions:</p>
 <ul>
-  <li><strong>Wildcard Subscription:</strong> The MQTT Plug-in automatically subscribes to <code>cmnd/homevision/#</code>.</li>
-  <li><strong>State Query Topics:</strong> Receiving an <strong>empty</strong> or <code>?</code> payload to <code>cmnd/homevision/object_type/POWER</code> or <code>cmnd/homevision/POWER</code> prompts the plug-in to publish a state message for each matching defined object (or across all supported object types when <code>object_type</code> is omitted).</li>
-  <li><strong>Supported <code>object_type</code> Values:</strong> <code>x10</code>, <code>light</code>, <code>var</code>, <code>flag</code>, <code>hvac</code>, <code>temp</code>, <code>analog</code>, <code>timer</code>, <code>input</code>, or <code>output</code>.</li>
-  <li><strong>Scope &amp; Exclusions:</strong> Only objects configured in the <strong>Int Objects Tab</strong> are reported. <strong>Macros</strong>, <strong>Scheduled Events</strong>, <strong>Periodic Events</strong>, and <strong>IR</strong> have no state and are never reported. This lets external MQTT clients quickly sync their states with HomeVision.</li>
+  <li><strong>Topic Format:</strong> The MQTT Plug-in automatically subscribes to <code>cmnd/homevision/#</code>.</li>
+  <li><strong>State Queries:</strong></li>
+  <ul>
+    <li><strong>Supported <code>object_type</code> Values:</strong> <code>x10</code>, <code>light</code>, <code>var</code>, <code>flag</code>, <code>hvac</code>, <code>temp</code>, <code>analog</code>, <code>timer</code>, <code>input</code>, or <code>output</code>. <code>Macros</code>, <code>Scheduled Events</code>, <code>Periodic Events</code>, and <code>IR</code> have no state and are never reported.</li>
+    <li><strong>Query Topics:</strong> Receiving an <strong>empty</strong> or <code>?</code> payload to <code>cmnd/homevision/object_type/POWER</code> or <code>cmnd/homevision/POWER</code> prompts the plug-in to publish a state message for each matching defined object (or across all supported object types when <code>object_type</code> is omitted).</li>
+    <li><strong>Scope:</strong> Only objects configured in the <strong>Int Objects Tab</strong> are reported.</li>
+  </ul>
+  <li><strong>Actions:</strong></li>
+  <ul>
   <li>Publishing a <code>trigger string</code> payload to <code>cmnd/homevision/<b>action</b></code> causes the MQTT Plug-in to execute that trigger string.
   See <a href="#homevision-action-topic">Homevision Action Topic</a> for details.
   </li>
+  </ul>
 </ul>
 
-<!-- <h3 id="special-counting-Topic">Special Counting Topic</h3> -->
+<!-- <h3 id="special-counting-payload">Special Counting Payload</h3> -->
 ### Special Counting Payload
 The <strong>Special Counting Payload</strong> can be used to "auto-increment" variables.
 Here is how the feature works:
