@@ -152,12 +152,12 @@ To provide additional flexibility in defining a system's topic structure, standa
 The following are possible (where "T" is the sub-topic):
 <pre>
    Template        Example
-      &lt;T&gt;       cmnd/T/POWER   --&gt; Tasmota and MQTT Plug-in default
-      T&lt;&gt;       T/cmnd/POWER
-      &lt;&gt;T       cmnd/POWER/T
-      &gt;T&lt;       POWER/T/cmnd
-      T&gt;&lt;       T/POWER/cmnd
-      &gt;&lt;T       POWER/cmnd/T
+      <b>&lt;</b>T<b>&gt;</b>       cmnd/T/POWER   --&gt; Tasmota and MQTT Plug-in default
+      T<b>&lt;</b><b>&gt;</b>       T/cmnd/POWER
+      <b>&lt;</b><b>&gt;</b>T       cmnd/POWER/T
+      <b>&gt;</b>T<b>&lt;</b>       POWER/T/cmnd
+      T<b>&gt;</b><b>&lt;</b>       T/POWER/cmnd
+      <b>&gt;</b><b>&lt;</b>T       POWER/cmnd/T
 
 </pre>
 <b>Note 1</b>: Devices that send out reports for several "relays" should have separate entries in the <b>Ext Devices Tab</b> for each "relay".
@@ -175,10 +175,10 @@ However, the plug-in treats them as different, meaning "POWER" won't match a ful
 <br>
 <br>
 <b>Note 4</b>:
-If a topic has only a "<" OR a ">", then only the appropriate
+If a topic has only a "<b>&lt;</b>" OR a "<b>&gt;</b>", then only the appropriate
 prefix OR postfix is automatically added.
 Otherwise, the topic is used as-is without any additional portions prepended/appended to it.
-Thus by not putting "<" and ">" in a topic,
+Thus by not putting "<b>&lt;</b>" and "<b>&gt;</b>" in a topic,
 any topic structure can be used.
 However, the plug-in does not have built-in processing when receiving MQTT topics that don't follow the standard prefixes and postfixes. In these cases custom procedures need to be provided. See <b>Custom Processing of Received Messages</b>.
 <br>
