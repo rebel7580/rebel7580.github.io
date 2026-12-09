@@ -44,50 +44,42 @@
 <!-- <h2 id="overview">Overview</h2> -->
 ## Overview
 
-The MQTT Client Plug-in provides a client interface to MQTT for HomeVision.
-Its main purposes are to control MQTT enabled devices via the HomeVision Schedule or NetIO and
-to control HomeVision internal objects (X-10, Flags, etc.) by MQTT sources.
+<p>
+    The MQTT client plug-in connects MQTT devices with HomeVision. You can control MQTT
+    devices from the HomeVision schedule or NetIO, and control HomeVision objects (like
+    X-10 and flags) from MQTT. The actions plug-in must be enabled to control internal
+    objects.
+  </p>
 
-<b>Note: To perform actions on internal objects, this plug-in uses the Actions Plug-in. The Actions Plug-in must be enabled to control internal objects.</b>
+  <p>
+    The plug-in works well with <a href="https://tasmota.github.io/docs/">Tasmota</a> devices and adapts to
+    other topic formats. It has three main roles:
+  </p>
 
-While the client plug-in is designed to work easily with
-<a href="https://tasmota.github.io/docs/">Tasmota</a> based devices,
-using a similar topic structure,
-other devices that follow different topic structures likely can be accommodated as well.
-There is a lot of flexibility in the plug-in allowing support for many different situations.
+  <ul>
+    <li>
+      <strong>External devices:</strong> Acts as a controller. It publishes command
+      topics to control devices and subscribes to status topics to track state changes
+      through actions, flags, variables, or macros.
+    </li>
+    <li>
+      <strong>Internal objects:</strong> Acts as a proxy. It subscribes to command
+      topics to control HomeVision objects and publishes status topics when their state
+      changes.
+    </li>
+    <li>
+      <strong>Generic topics:</strong> Sends standalone messages from schedules, NetIO, or
+      custom plug-ins.
+    </li>
+  </ul>
 
-The MQTT interface has three distinct functions:
-<ul>
-<li>For "external" MQTT-enabled devices (e.g., Sonoff switches with Tasmota SW),
-the MQTT Plug-in acts as an MQTT controller.
-The plug-in PUBLISHES <i>command</i> topics to these devices
-to control them
-and SUBSCRIBES to <i>status</i> topics from these devices to track their state changes.
-Changes are tracked by Actions such as setting Flags or Variables and running Macros based on that status.
-</li><li>For "internal" objects defined in HomeVision
-(such as X-10 modules, flags, inputs, etc.),
-the MQTT Plug-in acts as a "proxy" for them, essentially making them appear to be MQTT-enabled.
-For each selected object, the plug-in 
-SUBSCRIBES to a <i>command</i> topic
-so it can be controlled
-and
-PUBLISHES a <i>status</i> topic when it changes state.
-</li><li>Generic MQTT topics can be sent from the HomeVision schedule via serial commands, from NetIO, or from custom plug-ins, independent of any configured devices.
-</li></ul>
-
-The way the MQTT plug-in handles internal objects and external devices can be confusing. In fact, from an MQTT perspective, both internal objects and external devices are handled the same. They are both controlled by command (cmnd) topics and report status via status (stat) topics.
-
-Internal devices are "embedded" in HomeVision. So, from the MQTT perspective, they are controlled (via MQTT) with an incoming cmnd message, and they will report their status via an outgoing stat message.
-But that's exactly the same as an external device: control them (via MQTT) with a cmnd message, and they will report their status via a stat message.
-
-<i>A cmnd message is used to control an internal object or external device; a stat message is used to track an internal object's or external device's state.</i>
-
-A confusing part is that the <i>FLOW</i> of cmnd/stat messages with respect to the MQTT plug-in is reversed for the two types, simply because of where they reside in the architecture of the system.
-
-Another confusing part is that for external devices, it may be desirable for Homevision to do something when it reports its status. Hence the plug-in responds to stat status topics. This looks a lot like it is doing a cmnd type of work, but in fact it is no different from any other home automation system. It is just "responding" to the external device's change in status. 
-
-For example, suppose there is an external light switch (like a Tasmotized Sonoff wall switch), and  both HomeVision and Home Assistant. When that switch is turned on, it reports that fact with a stat message, and both systems may respond: HomeVision may take an action, like running a macro, and Home Assistant may show the light is on in the GUI, or even run an automation.
-
+  <p>
+    Both internal objects and external devices use command (<code>cmnd</code>) topics for
+    control and status (<code>stat</code>) topics for state updates. Message flow
+    direction is reversed between them because of where they sit in the system.
+    HomeVision can also respond to external status updates, just like other smart home
+    systems.
+  </p>
 <p align="center">
 <img alt="HV-MQTT" src="HV-MQTT.gif">
 </p>
@@ -118,7 +110,7 @@ The plug-in lets you enter just the unique device name — the sub-topic — and
 </ul>
 
 <!-- <h4 id="quick-examples">Quick Examples</h4> -->
-#### Quick Examples Work
+#### Quick Examples
 
 Assuming standard Tasmota-style defaults (<i>cmnd/</i> or <i>stat/</i> as prefixes, and <i>/POWER</i> as the postfix):
 <table>
